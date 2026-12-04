@@ -703,10 +703,7 @@ function initTerminal(w){
   const finish=()=>{if(done)return;done=true;boot.classList.add('done');setTimeout(()=>boot.remove(),600);
     openApp('about');
     if(isMobile()) return;
-    if(desktop.clientWidth>=1200){setTimeout(()=>{openApp('readme');const r=wins.readme,a=wins.about;
-      if(r){r.style.left=(desktop.clientWidth-r.offsetWidth-30)+'px';r.style.top='30px'}
-      if(a){a.style.left=Math.max(120,(desktop.clientWidth-r.offsetWidth-30-a.offsetWidth)/2+50)+'px'}
-      focusWin('about')},250)}
+    // lisez-moi.txt n'est plus ouvert au démarrage (reste accessible depuis le bureau)
     setTimeout(()=>document.getElementById('toast').classList.add('show'),900);
     setTimeout(()=>document.getElementById('toast').classList.remove('show'),9000);};
   boot.onclick=finish;
